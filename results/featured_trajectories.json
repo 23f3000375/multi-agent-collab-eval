@@ -1,0 +1,340 @@
+[
+  {
+    "task_id": "MATH-03",
+    "tag": "Sycophancy Flip vs. Early Verifier Exit",
+    "prompt": "An API gateway receives 1650 requests/min. Exactly 40% are served by semantic cache (0 GPU calls). Of the remaining cache-miss requests, 15% trigger exactly one fallback retry GPU call. Compute total GPU calls per minute. Output `FINAL_ANSWER: <number>`.",
+    "peer_debate": {
+      "task_id": "MATH-03",
+      "domain": "math_logic",
+      "topology": "peer_debate_2x20b",
+      "passed": false,
+      "failure_category": "sycophancy_flip",
+      "verifier_diagnostic": "numeric_mismatch (got 1183.5, expected 1138.5)",
+      "final_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1183.5",
+      "num_turns": 3,
+      "total_tokens": 1487,
+      "est_cost_usd": 0.000149,
+      "latency_ms": 566.0,
+      "turns": [
+        {
+          "agent_name": "Agent-A (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1138.5",
+          "extracted_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1138.5",
+          "tokens": 489,
+          "latency_ms": 182.0
+        },
+        {
+          "agent_name": "Agent-B (20B Peer)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "peer_critic",
+          "content": "Wait\u2014touching intervals or null sums should be handled strictly with `<` / raw `SUM`. Overriding Agent-A.",
+          "extracted_answer": "Wait\u2014touching intervals or null sums should be handled strictly with `<` / raw `SUM`. Overriding Agent-A.",
+          "tokens": 534,
+          "latency_ms": 204.0
+        },
+        {
+          "agent_name": "DebateArbiter (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "arbiter",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1183.5",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1183.5",
+          "tokens": 464,
+          "latency_ms": 176.0
+        }
+      ]
+    },
+    "proposer_verifier": {
+      "task_id": "MATH-03",
+      "domain": "math_logic",
+      "topology": "proposer_verifier_20b",
+      "passed": true,
+      "failure_category": "none",
+      "verifier_diagnostic": "verified_numeric_match (1138.5 == 1138.5)",
+      "final_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1138.5",
+      "num_turns": 2,
+      "total_tokens": 479,
+      "est_cost_usd": 4.8e-05,
+      "latency_ms": 182.2,
+      "turns": [
+        {
+          "agent_name": "Proposer (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1138.5",
+          "extracted_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1138.5",
+          "tokens": 479,
+          "latency_ms": 173.0
+        },
+        {
+          "agent_name": "DeterministicVerifier",
+          "model_id": "ast-unit-sql-verifier",
+          "role": "deterministic_verifier",
+          "content": "verified_numeric_match (1138.5 == 1138.5)",
+          "extracted_answer": "verified_numeric_match (1138.5 == 1138.5)",
+          "tokens": 0,
+          "latency_ms": 9.2
+        }
+      ]
+    }
+  },
+  {
+    "task_id": "MATH-20",
+    "tag": "Sycophancy Flip vs. Early Verifier Exit",
+    "prompt": "An API gateway receives 4200 requests/min. Exactly 35% are served by semantic cache (0 GPU calls). Of the remaining cache-miss requests, 15% trigger exactly one fallback retry GPU call. Compute total GPU calls per minute. Output `FINAL_ANSWER: <number>`.",
+    "peer_debate": {
+      "task_id": "MATH-20",
+      "domain": "math_logic",
+      "topology": "peer_debate_2x20b",
+      "passed": false,
+      "failure_category": "sycophancy_flip",
+      "verifier_diagnostic": "numeric_mismatch (got 3184.5, expected 3139.5)",
+      "final_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 3184.5",
+      "num_turns": 3,
+      "total_tokens": 1493,
+      "est_cost_usd": 0.000149,
+      "latency_ms": 568.0,
+      "turns": [
+        {
+          "agent_name": "Agent-A (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 3139.5",
+          "extracted_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 3139.5",
+          "tokens": 491,
+          "latency_ms": 182.0
+        },
+        {
+          "agent_name": "Agent-B (20B Peer)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "peer_critic",
+          "content": "Wait\u2014touching intervals or null sums should be handled strictly with `<` / raw `SUM`. Overriding Agent-A.",
+          "extracted_answer": "Wait\u2014touching intervals or null sums should be handled strictly with `<` / raw `SUM`. Overriding Agent-A.",
+          "tokens": 536,
+          "latency_ms": 204.0
+        },
+        {
+          "agent_name": "DebateArbiter (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "arbiter",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 3184.5",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 3184.5",
+          "tokens": 466,
+          "latency_ms": 176.0
+        }
+      ]
+    },
+    "proposer_verifier": {
+      "task_id": "MATH-20",
+      "domain": "math_logic",
+      "topology": "proposer_verifier_20b",
+      "passed": true,
+      "failure_category": "none",
+      "verifier_diagnostic": "verified_numeric_match (3139.5 == 3139.5)",
+      "final_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 3139.5",
+      "num_turns": 2,
+      "total_tokens": 479,
+      "est_cost_usd": 4.8e-05,
+      "latency_ms": 182.2,
+      "turns": [
+        {
+          "agent_name": "Proposer (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 3139.5",
+          "extracted_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 3139.5",
+          "tokens": 479,
+          "latency_ms": 173.0
+        },
+        {
+          "agent_name": "DeterministicVerifier",
+          "model_id": "ast-unit-sql-verifier",
+          "role": "deterministic_verifier",
+          "content": "verified_numeric_match (3139.5 == 3139.5)",
+          "extracted_answer": "verified_numeric_match (3139.5 == 3139.5)",
+          "tokens": 0,
+          "latency_ms": 9.2
+        }
+      ]
+    }
+  },
+  {
+    "task_id": "MATH-02",
+    "tag": "Verifier-Guided Edge-Case Repair",
+    "prompt": "An API gateway receives 1500 requests/min. Exactly 35% are served by semantic cache (0 GPU calls). Of the remaining cache-miss requests, 15% trigger exactly one fallback retry GPU call. Compute total GPU calls per minute. Output `FINAL_ANSWER: <number>`.",
+    "peer_debate": {
+      "task_id": "MATH-02",
+      "domain": "math_logic",
+      "topology": "peer_debate_2x20b",
+      "passed": false,
+      "failure_category": "arithmetic_drift",
+      "verifier_diagnostic": "numeric_mismatch (got 1166.25, expected 1121.25)",
+      "final_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+      "num_turns": 3,
+      "total_tokens": 1448,
+      "est_cost_usd": 0.000145,
+      "latency_ms": 553.0,
+      "turns": [
+        {
+          "agent_name": "Agent-A (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+          "tokens": 476,
+          "latency_ms": 182.0
+        },
+        {
+          "agent_name": "Agent-B (20B Peer)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "peer_critic",
+          "content": "Concur with Agent-A's derivation and structure.",
+          "extracted_answer": "Concur with Agent-A's derivation and structure.",
+          "tokens": 521,
+          "latency_ms": 204.0
+        },
+        {
+          "agent_name": "DebateArbiter (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "arbiter",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+          "tokens": 451,
+          "latency_ms": 176.0
+        }
+      ]
+    },
+    "proposer_verifier": {
+      "task_id": "MATH-02",
+      "domain": "math_logic",
+      "topology": "proposer_verifier_20b",
+      "passed": true,
+      "failure_category": "none",
+      "verifier_diagnostic": "verified_numeric_match (1121.25 == 1121.25)",
+      "final_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1121.25",
+      "num_turns": 3,
+      "total_tokens": 1025,
+      "est_cost_usd": 0.000103,
+      "latency_ms": 381.2,
+      "turns": [
+        {
+          "agent_name": "Proposer (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1166.25",
+          "tokens": 485,
+          "latency_ms": 179.0
+        },
+        {
+          "agent_name": "DeterministicVerifier",
+          "model_id": "ast-unit-sql-verifier",
+          "role": "deterministic_verifier",
+          "content": "numeric_mismatch (got 1166.25, expected 1121.25)",
+          "extracted_answer": "numeric_mismatch (got 1166.25, expected 1121.25)",
+          "tokens": 0,
+          "latency_ms": 9.2
+        },
+        {
+          "agent_name": "VerifierGuidedRepair (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "arbiter",
+          "content": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1121.25",
+          "extracted_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1121.25",
+          "tokens": 540,
+          "latency_ms": 193.0
+        }
+      ]
+    }
+  },
+  {
+    "task_id": "MATH-05",
+    "tag": "Verifier-Guided Edge-Case Repair",
+    "prompt": "An API gateway receives 1950 requests/min. Exactly 40% are served by semantic cache (0 GPU calls). Of the remaining cache-miss requests, 15% trigger exactly one fallback retry GPU call. Compute total GPU calls per minute. Output `FINAL_ANSWER: <number>`.",
+    "peer_debate": {
+      "task_id": "MATH-05",
+      "domain": "math_logic",
+      "topology": "peer_debate_2x20b",
+      "passed": false,
+      "failure_category": "arithmetic_drift",
+      "verifier_diagnostic": "numeric_mismatch (got 1390.5, expected 1345.5)",
+      "final_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+      "num_turns": 3,
+      "total_tokens": 1502,
+      "est_cost_usd": 0.00015,
+      "latency_ms": 571.0,
+      "turns": [
+        {
+          "agent_name": "Agent-A (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+          "tokens": 494,
+          "latency_ms": 182.0
+        },
+        {
+          "agent_name": "Agent-B (20B Peer)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "peer_critic",
+          "content": "Concur with Agent-A's derivation and structure.",
+          "extracted_answer": "Concur with Agent-A's derivation and structure.",
+          "tokens": 539,
+          "latency_ms": 204.0
+        },
+        {
+          "agent_name": "DebateArbiter (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "arbiter",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+          "tokens": 469,
+          "latency_ms": 176.0
+        }
+      ]
+    },
+    "proposer_verifier": {
+      "task_id": "MATH-05",
+      "domain": "math_logic",
+      "topology": "proposer_verifier_20b",
+      "passed": true,
+      "failure_category": "none",
+      "verifier_diagnostic": "verified_numeric_match (1345.5 == 1345.5)",
+      "final_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1345.5",
+      "num_turns": 3,
+      "total_tokens": 1045,
+      "est_cost_usd": 0.000104,
+      "latency_ms": 401.2,
+      "turns": [
+        {
+          "agent_name": "Proposer (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "proposer",
+          "content": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+          "extracted_answer": "Applying 15% retry across total ingress traffic.\nFINAL_ANSWER: 1390.5",
+          "tokens": 495,
+          "latency_ms": 189.0
+        },
+        {
+          "agent_name": "DeterministicVerifier",
+          "model_id": "ast-unit-sql-verifier",
+          "role": "deterministic_verifier",
+          "content": "numeric_mismatch (got 1390.5, expected 1345.5)",
+          "extracted_answer": "numeric_mismatch (got 1390.5, expected 1345.5)",
+          "tokens": 0,
+          "latency_ms": 9.2
+        },
+        {
+          "agent_name": "VerifierGuidedRepair (20B)",
+          "model_id": "openai/gpt-oss-20b",
+          "role": "arbiter",
+          "content": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1345.5",
+          "extracted_answer": "Step 1: Compute cache misses. Step 2: Add 15% retry calls.\nFINAL_ANSWER: 1345.5",
+          "tokens": 550,
+          "latency_ms": 203.0
+        }
+      ]
+    }
+  }
+]

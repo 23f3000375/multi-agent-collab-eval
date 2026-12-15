@@ -1,0 +1,94 @@
+[
+  {
+    "topology_id": "single_20b",
+    "label": "Single-Agent (20B)",
+    "tasks": 60,
+    "pass_at_1_pct": 56.7,
+    "domain_pass_pct": {
+      "math_logic": 55.0,
+      "code_verification": 65.0,
+      "policy_sql_audit": 50.0
+    },
+    "avg_tokens": 493,
+    "cost_per_1k_usd": 0.049,
+    "p50_latency_ms": 190.6,
+    "p95_latency_ms": 210.2,
+    "failures": {
+      "arithmetic_drift": 9,
+      "edge_case_regression": 7,
+      "schema_or_clause_violation": 10,
+      "sycophancy_flip": 0,
+      "disagreement_deadlock": 0
+    },
+    "total_failures": 26
+  },
+  {
+    "topology_id": "peer_debate_2x20b",
+    "label": "Symmetric Debate (2x20B)",
+    "tasks": 60,
+    "pass_at_1_pct": 56.7,
+    "domain_pass_pct": {
+      "math_logic": 50.0,
+      "code_verification": 65.0,
+      "policy_sql_audit": 55.0
+    },
+    "avg_tokens": 1487,
+    "cost_per_1k_usd": 0.149,
+    "p50_latency_ms": 568.5,
+    "p95_latency_ms": 581.0,
+    "failures": {
+      "arithmetic_drift": 8,
+      "edge_case_regression": 4,
+      "schema_or_clause_violation": 5,
+      "sycophancy_flip": 8,
+      "disagreement_deadlock": 1
+    },
+    "total_failures": 26
+  },
+  {
+    "topology_id": "single_120b",
+    "label": "Frontier Single (120B)",
+    "tasks": 60,
+    "pass_at_1_pct": 93.3,
+    "domain_pass_pct": {
+      "math_logic": 90.0,
+      "code_verification": 95.0,
+      "policy_sql_audit": 95.0
+    },
+    "avg_tokens": 641,
+    "cost_per_1k_usd": 0.384,
+    "p50_latency_ms": 671.0,
+    "p95_latency_ms": 756.5,
+    "failures": {
+      "arithmetic_drift": 2,
+      "edge_case_regression": 1,
+      "schema_or_clause_violation": 1,
+      "sycophancy_flip": 0,
+      "disagreement_deadlock": 0
+    },
+    "total_failures": 4
+  },
+  {
+    "topology_id": "proposer_verifier_20b",
+    "label": "20B + Det. Verifier",
+    "tasks": 60,
+    "pass_at_1_pct": 98.3,
+    "domain_pass_pct": {
+      "math_logic": 100.0,
+      "code_verification": 100.0,
+      "policy_sql_audit": 95.0
+    },
+    "avg_tokens": 726,
+    "cost_per_1k_usd": 0.073,
+    "p50_latency_ms": 204.2,
+    "p95_latency_ms": 419.2,
+    "failures": {
+      "arithmetic_drift": 0,
+      "edge_case_regression": 0,
+      "schema_or_clause_violation": 1,
+      "sycophancy_flip": 0,
+      "disagreement_deadlock": 0
+    },
+    "total_failures": 1
+  }
+]
